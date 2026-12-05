@@ -19,7 +19,7 @@ It provides a convenient way to interact with PRC APIs, including the [private s
 - **Rate Limits** & **Caching**  
   By default, the package handles and queues requests to ensure **near-zero** chances of rate limits. It also caches frequent requests and reusable data.
 - **Better Models**  
-  The package is strictly typed and all API data is transformed for ease of use. 🎊 **Vehicle names, command names AND street names are all included.**
+  The package is strictly typed and all API data is transformed for ease of use. 🎊 **Vehicle names and command names are all included.**
 - **Utilities**  
   Useful utilities and helper methods spread across the package to make your life easier.
 - **Prevents Bans**  

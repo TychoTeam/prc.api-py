@@ -783,6 +783,7 @@ CommandTargetPlayerName = Union[str, Player, VehicleOwner]
 CommandTargetPlayerId = Union[int, Player, QueuedPlayer, ServerOwner]
 CommandTargetPlayerNameOrId = Union[CommandTargetPlayerName, CommandTargetPlayerId]
 
+
 T = TypeVar("T")
 OneOrMany = Union[T, Sequence[T]]
 
@@ -1022,7 +1023,7 @@ class ServerCommands(ServerModule):
         to: CommandTargetPlayerName,
     ):
         """
-        Teleport players to another player in the server.
+        Teleport players to another player.
 
         Parameters
         ----------

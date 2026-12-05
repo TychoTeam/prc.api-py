@@ -1,4 +1,4 @@
-from typing import List, Literal, Optional, Tuple, TYPE_CHECKING, Union, cast, overload
+from typing import List, Optional, Tuple, TYPE_CHECKING, Union, overload
 from .shared import Location, ServerTeam
 from prc.utility import DisplayNameEnum
 from ..player import BasePlayer, Player
@@ -52,12 +52,13 @@ class PlayerLocation(Location):
         The player location data.
     """
 
-    street_name: "StreetName"
+    street_name: Optional[str]
     postal_code: Optional[int]
     building_number: Optional[int]
 
     def __init__(self, data: "v2_ServerPlayerLocation"):
-        self.street_name = cast(StreetName, str(data["StreetName"]))
+        street_name = data["StreetName"]
+        self.street_name = str(street_name) if street_name else None
         postal_code = data.get("PostalCode", None)
         self.postal_code = int(postal_code) if postal_code else None
         building_number = data.get("BuildingNumber", None)
@@ -430,83 +431,3 @@ class StaffMember(Player):
 
     def __repr__(self) -> str:
         return f"<{self.__class__.__name__} name={self.name}, id={self.id}, permission={self.permission}>"
-
-
-# All street names
-# !!! NOT READY FOR RELEASE !!!
-# MUST BE TESTED WITH API RESPONSES
-StreetName = Literal[
-    "Academy Place",
-    "Arbor Lane",
-    "Aviator Lane",
-    "Bulletin Avenue",
-    "Campbell Street",
-    "Canal Street",
-    "Cardinal Court",
-    "Carolina Drive",
-    "Cedar Circle",
-    "Cedar Street",
-    "Cima Street",
-    "Colonial Drive",
-    "Commerce Way",
-    "Communication Way",
-    "Cross Street",
-    "Dingman Road",
-    "Eagle Road",
-    "Elm Street",
-    "Emerson Road",
-    "Fairfax Road",
-    "Fairview Trail",
-    "First Street",
-    "Fourth Street",
-    "Franklin Way",
-    "Freedom Avenue",
-    "Freight Street",
-    "Gibson Lane",
-    "Grand Avenue",
-    "Highway 2",
-    "Highway 55",
-    "High Rock Road",
-    "Independence Parkway",
-    "Industrial Road",
-    "Iron Road",
-    "Lake View Court",
-    "Lakeview Way",
-    "Lakeview Circle",
-    "Liberty Way",
-    "Lost Lane",
-    "Madison Court",
-    "Maple Street",
-    "Mill Street",
-    "Morgans Way",
-    "Nebraska Street",
-    "New York Lane",
-    "Oak Valley Drive",
-    "Oceanside Way",
-    "Orchard Boulevard",
-    "Park Avenue",
-    "Parkview Road",
-    "Parkway Road",
-    "Pine Trail",
-    "Pineview Circle",
-    "Polk Street",
-    "Riverside Drive",
-    "Rockport Road",
-    "Rosewood Boulevard",
-    "Sandstone Road",
-    "Second Street",
-    "Shawnee Lane",
-    "Spring Creek Road",
-    "Spring Lake Way",
-    "Stone Way",
-    "Terrace Drive",
-    "Third Street",
-    "Trail #1",
-    "Trail #2",
-    "Trail #3",
-    "Vacation Court",
-    "Valley Drive",
-    "Vine Street",
-    "Virginia Avenue",
-    "Walnut Way",
-]

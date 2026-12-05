@@ -299,6 +299,8 @@ CommandName = Literal[
     "loadlayout",
     "unloadlayout",
     "shutdown",
+    "toc",
+    "tpc",
 ]
 
 _supports_targets: List[CommandName] = [
@@ -404,6 +406,7 @@ _supports_multi_targets: List[CommandName] = [
     "tp",
     "kick",
     "ban",
+    "unban",
     "helper",
     "unhelper",
     "mod",
@@ -426,4 +429,5 @@ _supports_args: Dict[CommandName, int] = {
     "startnearfire": 1,
     "snf": 1,
     "weather": 1,
+    "toc": 1,
 }
